@@ -1,0 +1,39 @@
+[project]
+name = "pixels2svg"
+description = "Convert pixels to SVG square-based shapes."
+dynamic = ["version"]
+
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["COPYRIGHT", "LICENSE"]
+
+authors = [{ name = "Valentin François" }]
+maintainers = [{ name = "Valentin François" }]
+
+requires-python = ">=3.7"
+dependencies = [
+  "connected-components-3d",
+  "scipy",
+  "Pillow",
+  "svgwrite",
+]
+
+[project.urls]
+repository = "https://github.com/ValentinFrancois/pixels2svg"
+issues = "https://github.com/ValentinFrancois/pixels2svg/issues"
+
+[project.scripts]
+pixels2svg = "pixels2svg.cli:run_command"
+
+[tool.setuptools]
+packages = [
+  "pixels2svg",
+  "pixels2svg.utils",
+]
+
+[tool.setuptools.dynamic]
+version = { attr = "pixels2svg.__version__" }
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"

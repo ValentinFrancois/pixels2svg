@@ -1,4 +1,5 @@
 bump2version
+build
 setuptools
 twine
 wheel
